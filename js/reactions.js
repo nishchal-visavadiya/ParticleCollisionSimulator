@@ -115,7 +115,7 @@ export const REACTIONS = [
       },
       high: {
         kind: 'react', missCutoff: 0.6,
-        label: '2 GeV (higher energy)',
+        label: '√s ≈ 4 GeV (higher energy)',
         products: [N('pi+'), N('pi+'), N('pi-'), N('pi-'), N('pi0')],
         collisionText: T(
           'More energy, more new stuff! The proton and anti-proton cancel out and the energy makes five pions.',

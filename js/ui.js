@@ -209,7 +209,8 @@ export function createUI(root, handlers) {
 
   function legendHTML() {
     return `<h3>Legend</h3><ul>${Object.keys(CATEGORY_COLORS).map(c =>
-      `<li><span class="swatch" style="color:#${CATEGORY_COLORS[c].toString(16).padStart(6, '0')}"></span>${esc(CATEGORY_LABELS[c][mode])}</li>`).join('')}</ul>`;
+      `<li><span class="swatch" style="color:#${CATEGORY_COLORS[c].toString(16).padStart(6, '0')}"></span>${esc(CATEGORY_LABELS[c][mode])}</li>`).join('')}</ul>
+      <p class="hint">${mode === 'explorer' ? 'Point at a particle (or tap it) to see its name.' : 'Hover or tap a particle to show its label.'}</p>`;
   }
 
   function update(newTl, t, playing, newMode) {

@@ -33,6 +33,20 @@ export function createScene(container) {
   controls.target.set(0, 0, 0);
   controls.maxDistance = 60;
   controls.minDistance = 4;
+  controls.zoomSpeed = 3;
+
+  // Labels appear only for the particle under the pointer (or last tap on touch screens).
+  const HOVER_PX = 22;
+  const canvas = renderer.domElement;
+  const pointer = { x: 0, y: 0, inside: false };
+  const setPointer = e => {
+    const r = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.inside = true;
+  };
+  canvas.addEventListener('pointermove', setPointer);
+  canvas.addEventListener('pointerdown', setPointer);
+  canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pointer.inside = false; });
+  const projected = new THREE.Vector3();
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -83,6 +97,7 @@ export function createScene(container) {
     div.style.color = '#' + color.getHexString();
     const label = new CSS2DObject(div);
     label.position.set(0, 0, p.size);
+    label.visible = false;
     mesh.add(label);
 
     const geo = new THREE.BufferGeometry();
@@ -178,7 +193,25 @@ export function createScene(container) {
 
     controls.update();
     composer.render();
+    updateHover();
     labelRenderer.render(scene, camera);
+  }
+
+  function updateHover() {
+    let hoveredId = null;
+    if (pointer.inside) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      let best = HOVER_PX;
+      for (const o of objects.values()) {
+        if (!o.mesh.visible) continue;
+        projected.copy(o.mesh.position).project(camera);
+        if (projected.z < -1 || projected.z > 1) continue;
+        const d = Math.hypot((projected.x + 1) / 2 * w - pointer.x, (1 - projected.y) / 2 * h - pointer.y);
+        if (d < best) { best = d; hoveredId = o.id; }
+      }
+    }
+    for (const o of objects.values()) o.label.visible = o.mesh.visible && o.id === hoveredId;
+    canvas.style.cursor = hoveredId ? 'pointer' : '';
   }
 
   function resize() {
