@@ -6,6 +6,10 @@
 
 *Click the picture to play the demo video.*
 
+<a href="https://nishchal-visavadiya.github.io/ParticleCollisionSimulator/"><img src="demo/qr-live-site.png" width="180" alt="QR code that opens the live simulator"></a>
+
+*Scan to open the simulator on a phone or tablet.*
+
 An interactive 3D page for learning particle physics. Pick a pair of particles, an energy and an impact offset (head-on to glancing), then play, step or scrub through the collision, the decay chain and the final state. A switch toggles between **Explorer** (plain language for kids) and **Physicist** (equations, conservation laws, real lifetimes). A live panel checks that charge, baryon number and lepton numbers stay balanced at every moment.
 
 It is a static site: plain HTML, CSS and JS modules, with Three.js 0.160.0 loaded from a CDN. No npm, no build.
